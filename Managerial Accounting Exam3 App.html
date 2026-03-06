@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Managerial Accounting Exam 3 Study App</title>
+  <style>
+    :root {
+      --bg: #0f1021;
+      --panel: #1a1c3a;
+      --panel-2: #232654;
+      --accent: #a855f7;
+      --accent-2: #c084fc;
+      --text: #f5f3ff;
+      --muted: #c4b5fd;
+      --good: #22c55e;
+      --bad: #ef4444;
+      --warn: #f59e0b;
+      --border: rgba(255,255,255,0.12);
+      --shadow: 0 14px 40px rgba(0,0,0,.28);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #0b0c1b 0%, #121534 100%);
+      color: var(--text);
+    }
+
+    .app {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(168,85,247,.25), rgba(59,130,246,.15));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+    }
+
+    .hero p {
+      margin: 0;
+      color: #e9ddff;
+      line-height: 1.6;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .tab-btn, button {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      cursor: pointer;
+      transition: .2s ease;
+      font-weight: 700;
+    }
+
+    .tab-btn:hover, button:hover {
+      transform: translateY(-1px);
+      border-color: rgba(255,255,255,.25);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), #7c3aed);
+      border-color: transparent;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: rgba(26,28,58,.92);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .span-4 { grid-column: span 4; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-7 { grid-column: span 7; }
+    .span-8 { grid-column: span 8; }
+    .span-12 { grid-column: span 12; }
+
+    h2, h3 {
+      margin-top: 0;
+    }
+
+    .section-note, .muted {
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-size: .95rem;
+      color: #efe8ff;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0f1230;
+      color: white;
+      font-size: 1rem;
+    }
+
+    textarea { min-height: 90px; resize: vertical; }
+
+    .row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .result-box {
+      background: rgba(255,255,255,.05);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(168,85,247,.18);
+      color: #efe2ff;
+      font-size: .85rem;
+      margin: 4px 6px 4px 0;
+      border: 1px solid rgba(255,255,255,.1);
+    }
+
+    .good { color: var(--good); font-weight: 700; }
+    .bad { color: var(--bad); font-weight: 700; }
+    .warn { color: var(--warn); font-weight: 700; }
+
+    .hidden { display: none; }
+
+    .flashcard {
+      perspective: 1000px;
+      min-height: 220px;
+    }
+
+    .flash-inner {
+      position: relative;
+      width: 100%;
+      min-height: 220px;
+      transition: transform .6s;
+      transform-style: preserve-3d;
+    }
+
+    .flashcard.flipped .flash-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flash-front, .flash-back {
+      position: absolute;
+      width: 100%;
+      min-height: 220px;
+      backface-visibility: hidden;
+      background: linear-gradient(135deg, rgba(168,85,247,.22), rgba(255,255,255,.04));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .flash-back { transform: rotateY(180deg); }
+
+    .problem-box {
+      background: #111435;
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px;
+      line-height: 1.6;
+    }
+
+    .score {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      overflow: hidden;
+      border-radius: 14px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+
+    th { background: rgba(255,255,255,.06); }
+
+    .footer-note {
+      margin-top: 22px;
+      color: #ddd3ff;
+      font-size: .95rem;
+      text-align: center;
+    }
+
+    @media (max-width: 900px) {
+      .span-4, .span-5, .span-6, .span-7, .span-8, .span-12 { grid-column: span 12; }
+      .row, .row-3 { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <section class="hero">
+      <h1>Managerial Accounting Exam 3 Study App</h1>
+      <p>
+        Interactive practice for <strong>Budgeting</strong>, <strong>Variable Costing</strong>, and
+        <strong>Cost-Volume-Profit Analysis</strong>. Includes calculators, practice problems, instant feedback,
+        show-steps support, mini quizzes, formula flashcards, and common mistakes.
+      </p>
+    </section>
+
+    <div class="topbar" id="tabs"></div>
+    <div id="content"></div>
+
+    <p class="footer-note">Built as a single-file app so you can upload it directly to GitHub Pages.</p>
+  </div>
+
+  <script>
+    const money = n => isFinite(n) ? n.toLocaleString(undefined, { style: 'currency', currency: 'USD', maximumFractionDigits: 2 }) : '$0.00';
+    const num = id => parseFloat(document.getElementById(id)?.value) || 0;
+
+    const state = {
+      activeTab: 'dashboard',
+      flashIndex: 0,
+      flashFlipped: false,
+      quizIndex: 0,
+      quizScore: 0,
+      quizAnswered: false,
+      problemIndex: 0,
+      practiceAnswerChecked: false,
+    };
+
+    const flashcards = [
+      {
+        front: 'Break-even point in units',
+        back: 'Formula: Fixed Costs ÷ Contribution Margin per Unit\n\nUse this when you know selling price per unit and variable cost per unit.'
+      },
+      {
+        front: 'Contribution Margin per Unit',
+        back: 'Formula: Selling Price per Unit − Variable Cost per Unit\n\nThis tells you how much each unit contributes toward fixed costs and profit.'
+      },
+      {
+        front: 'Contribution Margin Ratio',
+        back: 'Formula: Contribution Margin ÷ Sales\n\nOr per unit: CM per Unit ÷ Selling Price per Unit.'
+      },
+      {
+        front: 'Target Profit in Units',
+        back: 'Formula: (Fixed Costs + Target Profit) ÷ Contribution Margin per Unit'
+      },
+      {
+        front: 'Units to Produce',
+        back: 'Formula: Budgeted Unit Sales + Desired Ending Inventory − Beginning Inventory'
+      },
+      {
+        front: 'Variable Costing Income Statement Order',
+        back: 'Sales − Variable Costs = Contribution Margin\nContribution Margin − Fixed Costs = Operating Income'
+      }
+    ];
+
+    const quizQuestions = [
+      {
+        q: 'A product sells for $50 and has a variable cost of $30. What is the contribution margin per unit?',
+        options: ['$20', '$80', '$30', '$50'],
+        answer: 0,
+        explanation: 'Contribution margin per unit = $50 − $30 = $20.'
+      },
+      {
+        q: 'If fixed costs are $24,000 and contribution margin per unit is $12, what is break-even in units?',
+        options: ['1,200 units', '2,000 units', '24,012 units', '288,000 units'],
+        answer: 1,
+        explanation: 'Break-even units = 24,000 ÷ 12 = 2,000 units.'
+      },
+      {
+        q: 'Under variable costing, fixed manufacturing overhead is usually treated as what?',
+        options: ['Direct labor', 'A product cost in inventory', 'A period cost', 'A selling expense only'],
+        answer: 2,
+        explanation: 'Under variable costing, fixed manufacturing overhead is expensed in the period and treated as a period cost.'
+      },
+      {
+        q: 'Which budget formula is correct?',
+        options: [
+          'Units to Produce = Sales − Beginning Inventory − Ending Inventory',
+          'Units to Produce = Sales + Desired Ending Inventory − Beginning Inventory',
+          'Units to Produce = Sales + Beginning Inventory + Ending Inventory',
+          'Units to Produce = Sales ÷ Ending Inventory'
+        ],
+        answer: 1,
+        explanation: 'You add desired ending inventory and subtract beginning inventory.'
+      }
+    ];
+
+    const practiceProblems = [
+      {
+        type: 'cvp',
+        topic: 'CVP',
+        prompt: 'A company sells a product for $80 per unit. Variable cost is $50 per unit, and fixed costs are $18,000. Find the break-even point in units.',
+        correct: 600,
+        steps: [
+          'Contribution margin per unit = Selling price − Variable cost = 80 − 50 = 30',
+          'Break-even units = Fixed costs ÷ CM per unit = 18,000 ÷ 30',
+          'Break-even units = 600 units'
+        ],
+        tolerance: 0.01
+      },
+      {
+        type: 'budget',
+        topic: 'Budgeting',
+        prompt: 'Budgeted sales are 5,000 units. Desired ending inventory is 900 units. Beginning inventory is 700 units. How many units should be produced?',
+        correct: 5200,
+        steps: [
+          'Units to produce = Sales + Desired ending inventory − Beginning inventory',
+          'Units to produce = 5,000 + 900 − 700',
+          'Units to produce = 5,200 units'
+        ],
+        tolerance: 0.01
+      },
+      {
+        type: 'variable',
+        topic: 'Variable Costing',
+        prompt: 'Sales are $120,000. Variable expenses are $72,000. Fixed expenses are $28,000. What is operating income under variable costing?',
+        correct: 20000,
+        steps: [
+          'Contribution margin = Sales − Variable expenses = 120,000 − 72,000 = 48,000',
+          'Operating income = Contribution margin − Fixed expenses = 48,000 − 28,000',
+          'Operating income = 20,000'
+        ],
+        tolerance: 0.01
+      }
+    ];
+
+    const commonMistakes = [
+      {
+        title: 'Using sales dollars instead of units',
+        detail: 'For break-even in units, use contribution margin per unit, not contribution margin ratio.'
+      },
+      {
+        title: 'Forgetting beginning inventory in production budgets',
+        detail: 'You subtract beginning inventory because those units already exist.'
+      },
+      {
+        title: 'Mixing absorption and variable costing',
+        detail: 'Under variable costing, fixed manufacturing overhead is not included in product cost.'
+      },
+      {
+        title: 'Using total variable cost when you need variable cost per unit',
+        detail: 'Many CVP formulas require per-unit numbers, not totals.'
+      },
+      {
+        title: 'Not calculating contribution margin first',
+        detail: 'Most CVP questions become easier once you find CM per unit or CM ratio first.'
+      }
+    ];
+
+    function renderTabs() {
+      const tabs = [
+        ['dashboard', 'Dashboard'],
+        ['budgeting', 'Budgeting'],
+        ['variable', 'Variable Costing'],
+        ['cvp', 'CVP'],
+        ['practice', 'Practice Problems'],
+        ['quiz', 'Mini Quiz'],
+        ['flashcards', 'Flashcards'],
+        ['mistakes', 'Common Mistakes']
+      ];
+
+      document.getElementById('tabs').innerHTML = tabs.map(([id, label]) => `
+        <button class="tab-btn ${state.activeTab === id ? 'active' : ''}" onclick="switchTab('${id}')">${label}</button>
+      `).join('');
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      render();
+    }
+
+    function renderDashboard() {
+      return `
+        <div class="grid">
+          <section class="card span-8">
+            <h2>What this app does</h2>
+            <p class="section-note">
+              This app is designed like a study partner for your managerial accounting exam. It does more than calculate answers.
+              It helps you practice, check yourself, and understand the steps.
+            </p>
+            <div>
+              <span class="pill">Practice problems</span>
+              <span class="pill">Instant feedback</span>
+              <span class="pill">Show steps</span>
+              <span class="pill">Mini quiz mode</span>
+              <span class="pill">Formula flashcards</span>
+              <span class="pill">Common mistakes</span>
+            </div>
+          </section>
+          <section class="card span-4">
+            <h2>Quick study tip</h2>
+            <p class="section-note">
+              For most CVP questions, start with contribution margin. For most budgeting questions, write the formula first before plugging in numbers.
+            </p>
+            <button onclick="switchTab('practice')">Go to Practice</button>
+          </section>
+          <section class="card span-4">
+            <h3>Budgeting</h3>
+            <p class="muted">Build production budgets and see step-by-step explanations.</p>
+          </section>
+          <section class="card span-4">
+            <h3>Variable Costing</h3>
+            <p class="muted">Create a variable costing income statement and understand how operating income is found.</p>
+          </section>
+          <section class="card span-4">
+            <h3>CVP Analysis</h3>
+            <p class="muted">Calculate contribution margin, break-even, target profit, and margin of safety.</p>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderBudgeting() {
+      return `
+        <div class="grid">
+          <section class="card span-6">
+            <h2>Production Budget Builder</h2>
+            <p class="section-note">Enter the budgeted unit sales and inventory amounts to calculate required production.</p>
+            <label>Budgeted Unit Sales</label>
+            <input id="budgetSales" type="number" placeholder="Example: 5000" />
+            <label>Desired Ending Inventory (units)</label>
+            <input id="budgetEndInv" type="number" placeholder="Example: 900" />
+            <label>Beginning Inventory (units)</label>
+            <input id="budgetBegInv" type="number" placeholder="Example: 700" />
+            <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+              <button onclick="calcBudget()">Calculate</button>
+              <button onclick="showBudgetSteps()">Show Steps</button>
+            </div>
+            <div id="budgetResult"></div>
+          </section>
+          <section class="card span-6">
+            <h2>Formula Reminder</h2>
+            <div class="result-box">
+              <strong>Units to Produce = Budgeted Sales + Desired Ending Inventory − Beginning Inventory</strong>
+            </div>
+            <p class="section-note">
+              This formula helps make sure the company produces enough units to cover sales and also end with the amount of inventory it wants.
+            </p>
+            <table>
+              <tr><th>Step</th><th>Why it matters</th></tr>
+              <tr><td>Add budgeted sales</td><td>These are the units expected to be sold.</td></tr>
+              <tr><td>Add desired ending inventory</td><td>These are the extra units the company wants left over.</td></tr>
+              <tr><td>Subtract beginning inventory</td><td>These units are already on hand, so they do not need to be produced.</td></tr>
+            </table>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderVariable() {
+      return `
+        <div class="grid">
+          <section class="card span-7">
+            <h2>Variable Costing Income Statement</h2>
+            <div class="row">
+              <div>
+                <label>Sales</label>
+                <input id="varSales" type="number" placeholder="120000" />
+              </div>
+              <div>
+                <label>Variable Expenses</label>
+                <input id="varVarExp" type="number" placeholder="72000" />
+              </div>
+            </div>
+            <label>Fixed Expenses</label>
+            <input id="varFixExp" type="number" placeholder="28000" />
+            <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+              <button onclick="calcVariable()">Calculate</button>
+              <button onclick="showVariableSteps()">Show Steps</button>
+            </div>
+            <div id="variableResult"></div>
+          </section>
+          <section class="card span-5">
+            <h2>Key idea</h2>
+            <p class="section-note">
+              Under variable costing, all variable manufacturing costs are treated as product costs, while fixed manufacturing overhead is treated as a period cost.
+            </p>
+            <div class="result-box">
+              <strong>Sales − Variable Expenses = Contribution Margin</strong><br><br>
+              <strong>Contribution Margin − Fixed Expenses = Operating Income</strong>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderCVP() {
+      return `
+        <div class="grid">
+          <section class="card span-7">
+            <h2>CVP Calculator</h2>
+            <div class="row">
+              <div>
+                <label>Selling Price per Unit</label>
+                <input id="cvpPrice" type="number" placeholder="80" />
+              </div>
+              <div>
+                <label>Variable Cost per Unit</label>
+                <input id="cvpVar" type="number" placeholder="50" />
+              </div>
+            </div>
+            <div class="row">
+              <div>
+                <label>Total Fixed Costs</label>
+                <input id="cvpFixed" type="number" placeholder="18000" />
+              </div>
+              <div>
+                <label>Target Profit</label>
+                <input id="cvpTarget" type="number" placeholder="0 or 10000" />
+              </div>
+            </div>
+            <label>Expected Unit Sales (for Margin of Safety)</label>
+            <input id="cvpExpected" type="number" placeholder="Example: 900" />
+            <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+              <button onclick="calcCVP()">Calculate</button>
+              <button onclick="showCVPSteps()">Show Steps</button>
+            </div>
+            <div id="cvpResult"></div>
+          </section>
+          <section class="card span-5">
+            <h2>Formula Helper</h2>
+            <p class="section-note">Use these reminders to choose the right formula.</p>
+            <div class="result-box"><strong>CM per Unit = Selling Price − Variable Cost</strong></div>
+            <div class="result-box"><strong>Break-even Units = Fixed Costs ÷ CM per Unit</strong></div>
+            <div class="result-box"><strong>Target Profit Units = (Fixed Costs + Target Profit) ÷ CM per Unit</strong></div>
+            <div class="result-box"><strong>Margin of Safety = Expected Sales − Break-even Sales</strong></div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderPractice() {
+      const p = practiceProblems[state.problemIndex];
+      return `
+        <div class="grid">
+          <section class="card span-8">
+            <h2>Practice Problems</h2>
+            <p class="muted">Topic: <strong>${p.topic}</strong></p>
+            <div class="problem-box">${p.prompt}</div>
+            <label>Your Answer</label>
+            <input id="practiceAnswer" type="number" placeholder="Type your answer here" />
+            <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+              <button onclick="checkPractice()">Check Answer</button>
+              <button onclick="showPracticeSteps()">Show Steps</button>
+              <button onclick="nextPractice()">Next Problem</button>
+            </div>
+            <div id="practiceResult"></div>
+          </section>
+          <section class="card span-4">
+            <h2>How to use this</h2>
+            <p class="section-note">
+              Try the problem on your own first. Then check your answer for instant feedback. Use Show Steps only after you attempt it.
+            </p>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderQuiz() {
+      const q = quizQuestions[state.quizIndex];
+      return `
+        <div class="grid">
+          <section class="card span-8">
+            <h2>Mini Quiz</h2>
+            <p class="score">Score: ${state.quizScore} / ${quizQuestions.length}</p>
+            <div class="problem-box">${q.q}</div>
+            <div style="margin-top:16px; display:grid; gap:10px;">
+              ${q.options.map((opt, i) => `<button onclick="answerQuiz(${i})">${opt}</button>`).join('')}
+            </div>
+            <div id="quizResult"></div>
+            <div style="margin-top:14px;">
+              <button onclick="nextQuiz()">Next Question</button>
+            </div>
+          </section>
+          <section class="card span-4">
+            <h2>Quiz tip</h2>
+            <p class="section-note">Do not memorize only formulas. Practice recognizing what the question is asking first.</p>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderFlashcards() {
+      const card = flashcards[state.flashIndex];
+      return `
+        <div class="grid">
+          <section class="card span-8">
+            <h2>Formula Flashcards</h2>
+            <div class="flashcard ${state.flashFlipped ? 'flipped' : ''}" onclick="flipCard()">
+              <div class="flash-inner">
+                <div class="flash-front">
+                  <h3>Front</h3>
+                  <p>${card.front}</p>
+                  <p class="muted">Click card to flip</p>
+                </div>
+                <div class="flash-back">
+                  <h3>Back</h3>
+                  <p style="white-space: pre-line;">${card.back}</p>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+              <button onclick="prevCard()">Previous</button>
+              <button onclick="nextCard()">Next</button>
+            </div>
+          </section>
+          <section class="card span-4">
+            <h2>Card ${state.flashIndex + 1} of ${flashcards.length}</h2>
+            <p class="section-note">Use these to memorize formulas and when to use them.</p>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderMistakes() {
+      return `
+        <div class="grid">
+          <section class="card span-12">
+            <h2>Common Mistakes Section</h2>
+            <p class="section-note">Review these before your exam so you can avoid easy point losses.</p>
+            <div class="grid">
+              ${commonMistakes.map(item => `
+                <div class="card span-4">
+                  <h3>${item.title}</h3>
+                  <p class="muted">${item.detail}</p>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function render() {
+      renderTabs();
+      const views = {
+        dashboard: renderDashboard,
+        budgeting: renderBudgeting,
+        variable: renderVariable,
+        cvp: renderCVP,
+        practice: renderPractice,
+        quiz: renderQuiz,
+        flashcards: renderFlashcards,
+        mistakes: renderMistakes,
+      };
+      document.getElementById('content').innerHTML = views[state.activeTab]();
+    }
+
+    function calcBudget() {
+      const sales = num('budgetSales');
+      const endInv = num('budgetEndInv');
+      const begInv = num('budgetBegInv');
+      const produce = sales + endInv - begInv;
+      document.getElementById('budgetResult').innerHTML = `
+        <div class="result-box">
+          <strong>Units to Produce:</strong> ${produce.toLocaleString()} units
+        </div>
+      `;
+    }
+
+    function showBudgetSteps() {
+      const sales = num('budgetSales');
+      const endInv = num('budgetEndInv');
+      const begInv = num('budgetBegInv');
+      const produce = sales + endInv - begInv;
+      document.getElementById('budgetResult').innerHTML = `
+        <div class="result-box">
+          <strong>Step 1:</strong> Write the formula.<br>
+          Units to Produce = Sales + Desired Ending Inventory − Beginning Inventory<br><br>
+          <strong>Step 2:</strong> Plug in the numbers.<br>
+          Units to Produce = ${sales.toLocaleString()} + ${endInv.toLocaleString()} − ${begInv.toLocaleString()}<br><br>
+          <strong>Step 3:</strong> Solve.<br>
+          Units to Produce = ${produce.toLocaleString()} units
+        </div>
+      `;
+    }
+
+    function calcVariable() {
+      const sales = num('varSales');
+      const variable = num('varVarExp');
+      const fixed = num('varFixExp');
+      const cm = sales - variable;
+      const income = cm - fixed;
+      document.getElementById('variableResult').innerHTML = `
+        <div class="result-box">
+          <table>
+            <tr><th>Line Item</th><th>Amount</th></tr>
+            <tr><td>Sales</td><td>${money(sales)}</td></tr>
+            <tr><td>Less: Variable Expenses</td><td>${money(variable)}</td></tr>
+            <tr><td><strong>Contribution Margin</strong></td><td><strong>${money(cm)}</strong></td></tr>
+            <tr><td>Less: Fixed Expenses</td><td>${money(fixed)}</td></tr>
+            <tr><td><strong>Operating Income</strong></td><td><strong>${money(income)}</strong></td></tr>
+          </table>
+        </div>
+      `;
+    }
+
+    function showVariableSteps() {
+      const sales = num('varSales');
+      const variable = num('varVarExp');
+      const fixed = num('varFixExp');
+      const cm = sales - variable;
+      const income = cm - fixed;
+      document.getElementById('variableResult').innerHTML = `
+        <div class="result-box">
+          <strong>Step 1:</strong> Find contribution margin.<br>
+          ${money(sales)} − ${money(variable)} = ${money(cm)}<br><br>
+          <strong>Step 2:</strong> Subtract fixed expenses.<br>
+          ${money(cm)} − ${money(fixed)} = ${money(income)}<br><br>
+          <strong>Answer:</strong> Operating income = ${money(income)}
+        </div>
+      `;
+    }
+
+    function calcCVP() {
+      const price = num('cvpPrice');
+      const variable = num('cvpVar');
+      const fixed = num('cvpFixed');
+      const target = num('cvpTarget');
+      const expected = num('cvpExpected');
+      const cmu = price - variable;
+      const cmr = price ? cmu / price : 0;
+      const beUnits = cmu ? fixed / cmu : 0;
+      const beSales = cmr ? fixed / cmr : 0;
+      const targetUnits = cmu ? (fixed + target) / cmu : 0;
+      const mosUnits = expected - beUnits;
+      const mosSales = mosUnits * price;
+
+      document.getElementById('cvpResult').innerHTML = `
+        <div class="result-box">
+          <table>
+            <tr><th>Measure</th><th>Result</th></tr>
+            <tr><td>Contribution Margin per Unit</td><td>${money(cmu)}</td></tr>
+            <tr><td>Contribution Margin Ratio</td><td>${(cmr * 100).toFixed(2)}%</td></tr>
+            <tr><td>Break-even Units</td><td>${beUnits.toFixed(2)}</td></tr>
+            <tr><td>Break-even Sales</td><td>${money(beSales)}</td></tr>
+            <tr><td>Target Profit Units</td><td>${targetUnits.toFixed(2)}</td></tr>
+            <tr><td>Margin of Safety (units)</td><td>${mosUnits.toFixed(2)}</td></tr>
+            <tr><td>Margin of Safety (sales dollars)</td><td>${money(mosSales)}</td></tr>
+          </table>
+        </div>
+      `;
+    }
+
+    function showCVPSteps() {
+      const price = num('cvpPrice');
+      const variable = num('cvpVar');
+      const fixed = num('cvpFixed');
+      const target = num('cvpTarget');
+      const expected = num('cvpExpected');
+      const cmu = price - variable;
+      const beUnits = cmu ? fixed / cmu : 0;
+      const targetUnits = cmu ? (fixed + target) / cmu : 0;
+      const mosUnits = expected - beUnits;
+
+      document.getElementById('cvpResult').innerHTML = `
+        <div class="result-box">
+          <strong>Step 1:</strong> Contribution margin per unit = ${price} − ${variable} = ${cmu}<br><br>
+          <strong>Step 2:</strong> Break-even units = ${fixed} ÷ ${cmu} = ${beUnits.toFixed(2)}<br><br>
+          <strong>Step 3:</strong> Target profit units = (${fixed} + ${target}) ÷ ${cmu} = ${targetUnits.toFixed(2)}<br><br>
+          <strong>Step 4:</strong> Margin of safety in units = ${expected} − ${beUnits.toFixed(2)} = ${mosUnits.toFixed(2)}
+        </div>
+      `;
+    }
+
+    function checkPractice() {
+      const p = practiceProblems[state.problemIndex];
+      const ans = parseFloat(document.getElementById('practiceAnswer').value);
+      const correct = Math.abs(ans - p.correct) <= p.tolerance;
+      document.getElementById('practiceResult').innerHTML = `
+        <div class="result-box">
+          ${correct ? '<span class="good">Correct.</span>' : '<span class="bad">Not quite.</span>'}
+          ${correct ? 'Nice job.' : `The correct answer is ${p.correct.toLocaleString()}.`}
+        </div>
+      `;
+    }
+
+    function showPracticeSteps() {
+      const p = practiceProblems[state.problemIndex];
+      document.getElementById('practiceResult').innerHTML = `
+        <div class="result-box">
+          ${p.steps.map((s, i) => `<strong>Step ${i + 1}:</strong> ${s}<br><br>`).join('')}
+        </div>
+      `;
+    }
+
+    function nextPractice() {
+      state.problemIndex = (state.problemIndex + 1) % practiceProblems.length;
+      render();
+    }
+
+    function answerQuiz(index) {
+      if (state.quizAnswered) return;
+      const q = quizQuestions[state.quizIndex];
+      const correct = index === q.answer;
+      if (correct) state.quizScore++;
+      state.quizAnswered = true;
+      document.getElementById('quizResult').innerHTML = `
+        <div class="result-box">
+          ${correct ? '<span class="good">Correct.</span>' : '<span class="bad">Incorrect.</span>'}
+          <br><br>${q.explanation}
+        </div>
+      `;
+    }
+
+    function nextQuiz() {
+      state.quizIndex = (state.quizIndex + 1) % quizQuestions.length;
+      state.quizAnswered = false;
+      render();
+    }
+
+    function flipCard() {
+      state.flashFlipped = !state.flashFlipped;
+      render();
+    }
+
+    function nextCard() {
+      state.flashIndex = (state.flashIndex + 1) % flashcards.length;
+      state.flashFlipped = false;
+      render();
+    }
+
+    function prevCard() {
+      state.flashIndex = (state.flashIndex - 1 + flashcards.length) % flashcards.length;
+      state.flashFlipped = false;
+      render();
+    }
+
+    render();
+  </script>
+</body>
+</html>
